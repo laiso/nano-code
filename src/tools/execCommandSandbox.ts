@@ -97,6 +97,8 @@ async function execCommandSandboxExecute(
     if (process.platform === 'linux' && config.sandbox) {
         const sandbox = new Sandbox();
         const result = await sandbox.run(commandName, commandArgs, {
+            // 通常実行と同じく workspace/ を作業ディレクトリにし、書き込み可能範囲もここに限定する
+            cwd: WORKSPACE_ROOT,
             allowNetwork: false,
             env: SAFE_ENV,
         });
